@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -10,25 +9,15 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git 'https://github.com/prajwalchikkeri16-droid/demo-app.git'
+                git branch: 'main',
+                    url: 'https://github.com/PUNEETRA1/MavenDemo3.git',
+                    credentialsId: 'github-token'
             }
         }
 
         stage('Build') {
             steps {
                 bat 'mvn clean compile'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                bat 'mvn test'
-            }
-        }
-
-        stage('Package') {
-            steps {
-                bat 'mvn package'
             }
         }
     }
