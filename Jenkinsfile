@@ -9,8 +9,8 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/PUNEETRA1/MavenDemo3.git',
+                git branch: 'master',
+                    url: 'https://github.com/prajwalchikkeri16-droid/demo-app.git',
                     credentialsId: 'github-token'
             }
         }
